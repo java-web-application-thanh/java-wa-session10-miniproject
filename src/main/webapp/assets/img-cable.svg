@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Cáp kết nối">
+  <rect width="640" height="400" fill="#edf1f4"/>
+  <path d="M145 222c55 75 166 72 215 6 50-67 140-70 181 8" fill="none" stroke="#176b87" stroke-width="28" stroke-linecap="round"/>
+  <rect x="91" y="175" width="86" height="84" rx="12" fill="#172033"/>
+  <rect x="463" y="192" width="98" height="70" rx="10" fill="#172033"/>
+  <rect x="560" y="207" width="30" height="40" rx="4" fill="#59677a"/>
+  <rect x="111" y="194" width="46" height="46" rx="6" fill="#f6f7f9"/>
+</svg>

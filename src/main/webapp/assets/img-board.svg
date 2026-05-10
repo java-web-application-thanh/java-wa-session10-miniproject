@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Board mạch">
+  <rect width="640" height="400" fill="#e7f6ec"/>
+  <rect x="130" y="70" width="380" height="260" rx="28" fill="#17663a"/>
+  <circle cx="180" cy="120" r="18" fill="#d7e1a5"/>
+  <circle cx="460" cy="280" r="18" fill="#d7e1a5"/>
+  <rect x="230" y="135" width="180" height="100" rx="12" fill="#172033"/>
+  <path d="M180 200h70m160 0h60M320 120v-42M320 235v65" stroke="#b9e5c8" stroke-width="12" stroke-linecap="round"/>
+  <rect x="162" y="270" width="112" height="28" rx="5" fill="#d7e1a5"/>
+</svg>

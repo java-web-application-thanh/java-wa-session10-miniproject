@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Màn hình máy tính">
+  <rect width="640" height="400" fill="#d9e7ed"/>
+  <rect x="90" y="60" width="460" height="250" rx="18" fill="#172033"/>
+  <rect x="120" y="92" width="400" height="172" rx="8" fill="#68b6c8"/>
+  <rect x="274" y="310" width="92" height="36" fill="#59677a"/>
+  <rect x="220" y="346" width="200" height="22" rx="10" fill="#3c4658"/>
+</svg>

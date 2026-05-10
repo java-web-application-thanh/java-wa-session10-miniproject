@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form đăng ký mượn</title>
+    <link rel="stylesheet" th:href="@{/assets/styles.css}">
+</head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+<main class="container page narrow">
+    <a class="back-link" th:href="@{/items}">Quay lại danh mục</a>
+    <div class="form-heading">
+        <img class="form-image" th:src="@{${item.imageUrl}}" th:alt="${item.name}">
+        <div>
+            <p class="eyebrow" th:text="${item.type.displayName}"></p>
+            <h1 th:text="${item.name}"></h1>
+            <p>Số lượng còn lại: <strong th:text="${item.availableQuantity}"></strong></p>
+        </div>
+    </div>
+
+    <form class="form" th:action="@{/items/{id}/borrow(id=${item.id})}" th:object="${borrowRequest}" method="post">
+        <input type="hidden" th:field="*{itemId}">
+
+        <label>
+            Họ và tên sinh viên
+            <input type="text" th:field="*{studentName}" placeholder="Nguyễn Văn A">
+            <span class="error" th:if="${#fields.hasErrors('studentName')}" th:errors="*{studentName}"></span>
+        </label>
+
+        <label>
+            Mã sinh viên
+            <input type="text" th:field="*{studentCode}" placeholder="SV202501">
+            <span class="error" th:if="${#fields.hasErrors('studentCode')}" th:errors="*{studentCode}"></span>
+        </label>
+
+        <label>
+            Email liên hệ
+            <input type="email" th:field="*{email}" placeholder="student@example.com">
+            <span class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+        </label>
+
+        <label>
+            Số lượng muốn mượn
+            <input type="number" min="1" th:max="${item.availableQuantity}" th:readonly="${item.lab}" th:field="*{quantity}">
+            <span class="hint" th:if="${item.lab}">Phòng Lab được mặc định số lượng là 1.</span>
+            <span class="error" th:if="${#fields.hasErrors('quantity')}" th:errors="*{quantity}"></span>
+        </label>
+
+        <label>
+            Ngày dự kiến nhận / sử dụng
+            <input type="date" th:field="*{receiveDate}">
+            <span class="error" th:if="${#fields.hasErrors('receiveDate')}" th:errors="*{receiveDate}"></span>
+        </label>
+
+        <label>
+            Ngày dự kiến trả
+            <input type="date" th:field="*{returnDate}">
+            <span class="error" th:if="${#fields.hasErrors('returnDate')}" th:errors="*{returnDate}"></span>
+        </label>
+
+        <label class="full">
+            Lý do mượn
+            <textarea rows="5" th:field="*{reason}" placeholder="Mô tả mục đích sử dụng cho bài tập, đồ án hoặc buổi thực hành..."></textarea>
+            <span class="error" th:if="${#fields.hasErrors('reason')}" th:errors="*{reason}"></span>
+        </label>
+
+        <div class="form-actions">
+            <button class="button" type="submit">Gửi đăng ký</button>
+            <a class="button secondary" th:href="@{/items}">Hủy</a>
+        </div>
+    </form>
+</main>
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

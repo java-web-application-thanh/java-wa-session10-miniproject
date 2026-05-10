@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh mục thiết bị và phòng Lab</title>
+    <link rel="stylesheet" th:href="@{/assets/styles.css}">
+</head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+<main class="container page">
+    <div class="page-title">
+        <div>
+            <p class="eyebrow">Sinh viên</p>
+            <h1>Danh mục thiết bị và phòng Lab</h1>
+        </div>
+    </div>
+
+    <div th:if="${successMessage}" class="alert success" th:text="${successMessage}"></div>
+
+    <section class="catalog">
+        <article class="item-card" th:each="item : ${items}">
+            <img class="item-image" th:src="@{${item.imageUrl}}" th:alt="${item.name}">
+            <div class="item-body">
+                <div class="item-meta">
+                    <span class="badge" th:text="${item.type.displayName}"></span>
+                    <span th:text="${item.location}"></span>
+                </div>
+                <h2 th:text="${item.name}"></h2>
+                <p>
+                    Còn lại:
+                    <strong th:text="${item.availableQuantity}"></strong>
+                </p>
+                <a class="button" th:href="@{/items/{id}/borrow(id=${item.id})}">Đăng ký mượn</a>
+            </div>
+        </article>
+    </section>
+</main>
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

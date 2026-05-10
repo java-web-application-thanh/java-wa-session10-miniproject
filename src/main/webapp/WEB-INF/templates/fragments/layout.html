@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<body>
+<header th:fragment="header" class="site-header">
+    <div class="container header-inner">
+        <a class="brand" th:href="@{/items}">IT Lab Portal</a>
+        <nav class="nav">
+            <a th:href="@{/items}">Sinh viên</a>
+            <a th:href="@{/admin/items}">Thiết bị</a>
+            <a th:href="@{/admin/requests}">Yêu cầu</a>
+        </nav>
+    </div>
+</header>
+
+<footer th:fragment="footer" class="site-footer">
+    <div class="container">Hệ thống Quản lý Mượn/Trả Thiết bị IT &amp; Phòng Lab</div>
+</footer>
+</body>
+</html>
